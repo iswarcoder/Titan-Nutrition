@@ -1,0 +1,10 @@
+{
+  "name": "supplement-ecommerce-backend-local",
+  "version": "1.0.0",
+  "description": "Local backend package wrapper to allow running from backend folder",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  }
+}

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TITTAN NUTRITION - Premium Fitness Supplements | Elite Performance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/premium.css">
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar premium-navbar">
+    <div class="navbar-container premium-container">
+      <div class="navbar-left">
+        <div class="logo-wrapper">
+          <a href="#home" class="logo">
+            <i class="fas fa-dumbbell"></i>
+            <span>TITTAN</span>
+          </a>
+        </div>
+        <ul class="nav-links">
+          <li><a href="#deals" class="nav-link">Deals</a></li>
+          <li><a href="#categories" class="nav-link">Categories</a></li>
+          <li><a href="#trending" class="nav-link">Trending</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+        </ul>
+      </div>
+            
+      <div class="navbar-center">
+        <div class="search-bar premium-search">
+          <input type="text" id="premiumSearch" class="search-input" placeholder="Search supplements, proteins, creatine...">
+          <i class="fas fa-search search-icon"></i>
+          <div id="searchSuggestions" class="search-suggestions"></div>
+        </div>
+      </div>
+            
+      <div class="navbar-right">
+        <button class="icon-btn theme-toggle" id="themeToggle" title="Toggle Theme">
+          <i class="fas fa-moon"></i>
+        </button>
+        <div class="user-menu">
+          <button class="icon-btn profile-btn" id="profileBtn" title="Profile">
+            <i class="fas fa-user-circle"></i>
+          </button>
+          <div class="dropdown-menu" id="profileDropdown">
+            <a href="#" id="loginLink"><i class="fas fa-sign-in-alt"></i> Login</a>
+            <a href="#" id="registerLink"><i class="fas fa-user-plus"></i> Register</a>
+            <a href="#" id="ordersLink" style="display:none;"><i class="fas fa-box"></i> My Orders</a>
+            <a href="/admin/index.html" id="adminLink"><i class="fas fa-lock"></i> Admin</a>
+            <hr>
+            <a href="#" id="logoutLink" style="display:none;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          </div>
+        </div>
+        <button class="icon-btn wishlist-btn" id="wishlistBtn" title="Wishlist">
+          <i class="fas fa-heart"></i>
+          <span class="badge" id="wishlistCount">0</span>
+        </button>
+        <button class="icon-btn cart-btn" id="cartBtn" title="Shopping Cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-premium" id="home">
+    <div class="hero-background">
+      <div class="hero-overlay"></div>
+      <div class="hero-particles"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1 class="hero-title" data-text="Unlock Your True Strength">
+          <span class="title-word">Unlock</span>
+          <span class="title-word">Your</span>
+          <span class="title-word">True</span>
+          <span class="title-word">Strength</span>
+        </h1>
+        <p class="hero-subtitle">Premium Supplements for Elite Performance Athletes</p>
+        <p class="hero-description">Join 10,000+ transformed athletes. Premium nutrition backed by science.</p>
+      </div>
+      <div class="hero-cta">
+        <button class="btn-premium btn-primary" id="shopNowBtn">
+          <span>Shop Premium Collection</span>
+          <i class="fas fa-arrow-right"></i>
+        </button>
+        <button class="btn-premium btn-secondary" id="learnMoreBtn">
+          <span>Learn More</span>
+          <i class="fas fa-play-circle"></i>
+        </button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-number">10K+</span>
+        <span class="stat-label">Athletes</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">99%</span>
+        <span class="stat-label">Satisfaction</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">50+</span>
+        <span class="stat-label">Products</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Flash Sale Banner -->
+  <section class="flash-sale">
+    <div class="flash-sale-content">
+      <span class="flash-label"><i class="fas fa-fire"></i> Flash Sale</span>
+      <h2>Limited Time: Save Up to 40%</h2>
+      <div class="countdown">
+        <div class="countdown-item">
+          <span id="days" class="countdown-number">0</span>
+          <span class="countdown-label">Days</span>
+        </div>
+        <div class="countdown-item">
+          <span id="hours" class="countdown-number">0</span>
+          <span class="countdown-label">Hours</span>
+        </div>
+        <div class="countdown-item">
+          <span id="minutes" class="countdown-number">0</span>
+          <span class="countdown-label">Minutes</span>
+        </div>
+        <div class="countdown-item">
+          <span id="seconds" class="countdown-number">0</span>
+          <span class="countdown-label">Seconds</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Container -->
+  <div class="premium-container main-content">
+        
+    <!-- Deals of the Day Section -->
+    <section class="section-premium deals-section" id="deals">
+      <div class="section-header">
+        <div class="header-content">
+          <h2 class="section-title">Deals of the Day</h2>
+          <p class="section-subtitle">Hottest offers on premium supplements</p>
+        </div>
+        <a href="#" class="view-all-link">View All <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="products-grid" id="dealsGrid">
+        <!-- Products loaded here -->
+      </div>
+    </section>
+
+    <!-- Trending Products Section -->
+    <section class="section-premium trending-section" id="trending">
+      <div class="section-header">
+        <div class="header-content">
+          <h2 class="section-title">Trending Now</h2>
+          <p class="section-subtitle">What champions are buying</p>
+        </div>
+      </div>
+      <div class="products-grid" id="trendingGrid">
+        <!-- Products loaded here -->
+      </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="section-premium categories-section" id="categories">
+      <div class="section-header">
+        <h2 class="section-title">Shop by Category</h2>
+      </div>
+      <div class="categories-grid" id="categoriesGrid">
+        <!-- Categories loaded here -->
+      </div>
+    </section>
+
+    <!-- Motivation Section -->
+    <section class="motivation-section">
+      <div class="motivation-content">
+        <h2 class="motivation-title">Transform Your Physique</h2>
+        <p class="motivation-text">"No Excuses. Just Results. Train Hard. Recover Stronger."</p>
+        <div class="motivation-stats">
+          <div class="stat-card">
+            <h3>10,000+</h3>
+            <p>Athletes Transformed</p>
+          </div>
+          <div class="stat-card">
+            <h3>99%</h3>
+            <p>Customer Satisfaction</p>
+          </div>
+          <div class="stat-card">
+            <h3>50+</h3>
+            <p>Premium Products</p>
+          </div>
+          <div class="stat-card">
+            <h3>24/7</h3>
+            <p>Expert Support</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Best Sellers Section -->
+    <section class="section-premium bestsellers-section">
+      <div class="section-header">
+        <div class="header-content">
+          <h2 class="section-title">Best Sellers</h2>
+          <p class="section-subtitle">Most loved by our athletes</p>
+        </div>
+      </div>
+      <div class="products-grid" id="bestsellersGrid">
+        <!-- Products loaded here -->
+      </div>
+    </section>
+
+    <!-- Featured Brands Section -->
+    <section class="section-premium brands-section">
+      <div class="section-header">
+        <h2 class="section-title">Trusted Brands</h2>
+      </div>
+      <div class="brands-grid" id="brandsGrid">
+        <!-- Brands loaded here -->
+      </div>
+    </section>
+
+    <!-- All Products Section with Filters -->
+    <section class="section-premium all-products-section">
+      <div class="section-header">
+        <h2 class="section-title">All Products</h2>
+      </div>
+      <div class="products-filter-container">
+        <div class="filter-sidebar">
+          <div class="filter-group">
+            <h3 class="filter-title">Category</h3>
+            <select id="categoryFilter" class="filter-select">
+              <option value="">All Categories</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <h3 class="filter-title">Brand</h3>
+            <select id="brandFilter" class="filter-select">
+              <option value="">All Brands</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <h3 class="filter-title">Sort By</h3>
+            <select id="sortFilter" class="filter-select">
+              <option value="popular">Most Popular</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+              <option value="newest">Newest</option>
+            </select>
+          </div>
+        </div>
+        <div class="products-list">
+          <div class="products-grid" id="productsGrid">
+            <!-- Products loaded here -->
+          </div>
+          <button class="btn-load-more" id="loadMoreBtn" style="display:none;">
+            Load More Products
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+      <div class="newsletter-content">
+        <h2>Stay Updated on Premium Deals</h2>
+        <p>Get exclusive offers, fitness tips, and product launches delivered to your inbox.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" class="newsletter-input" placeholder="Enter your email" required>
+          <button type="submit" class="btn-newsletter">Subscribe</button>
+        </form>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="premium-footer">
+    <div class="premium-container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>About TITTAN</h3>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Our Story</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Categories</h3>
+          <ul>
+            <li><a href="#">Whey Protein</a></li>
+            <li><a href="#">Creatine</a></li>
+            <li><a href="#">Pre-Workout</a></li>
+            <li><a href="#">BCAA</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Support</h3>
+          <ul>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="#">Returns</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Legal</h3>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+            <li><a href="#">Disclaimer</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Follow Us</h3>
+          <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 TITTAN NUTRITION. All rights reserved. | Fuel Your Beast Mode</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Modal -->
+  <div id="cartModal" class="modal premium-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Shopping Cart</h2>
+        <span class="close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div id="cartItems" class="cart-items">
+          <!-- Cart items loaded here -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="cart-total">
+          <span>Total:</span>
+          <span id="cartTotal">₹0</span>
+        </div>
+        <button class="btn-checkout" id="checkoutBtn">Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal premium-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="authTitle">Login</h2>
+        <span class="close">&times;</span>
+      </div>
+      <div class="modal-tabs">
+        <button class="tab-btn active" id="loginTabBtn">Login</button>
+        <button class="tab-btn" id="registerTabBtn">Register</button>
+      </div>
+      <form id="authForm" class="auth-form">
+        <div class="form-group">
+          <label for="authEmail">Email</label>
+          <input type="email" id="authEmail" class="form-input" required>
+        </div>
+        <div id="nameField" class="form-group" style="display:none;">
+          <label for="authName">Full Name</label>
+          <input type="text" id="authName" class="form-input">
+        </div>
+        <div class="form-group">
+          <label for="authPassword">Password</label>
+          <input type="password" id="authPassword" class="form-input" required>
+        </div>
+        <button type="submit" class="btn-auth-submit">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Quick View Modal -->
+  <div id="quickViewModal" class="modal premium-modal">
+    <div class="modal-content large-modal">
+      <span class="close">&times;</span>
+      <div class="quick-view-content" id="quickViewContent">
+        <!-- Product details loaded here -->
+      </div>
+    </div>
+  </div>
+
+  <script src="js/premium.js" defer></script>
+</body>
+</html>

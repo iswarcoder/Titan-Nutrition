@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Checkout — ProteinMart</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>body{padding:24px;color:var(--white);background:var(--bg)} .checkout{max-width:900px;margin:0 auto} .cart-list{margin-top:16px} .cart-item{display:flex;gap:12px;padding:12px;border-bottom:1px solid #222}</style>
+</head>
+<body class="theme-black">
+  <div class="container checkout">
+    <h1>Checkout</h1>
+    <div id="status" style="margin:8px 0;color:#f3c84a"></div>
+    <div id="cartList" class="cart-list"></div>
+    <div style="margin-top:12px">
+      <strong>Total: ₹<span id="cartTotal">0</span></strong>
+    </div>
+    <div style="margin-top:16px">
+      <button id="placeOrder" class="btn btn-primary">Place Order</button>
+      <button id="backBtn" class="btn btn-ghost">Back to Shop</button>
+    </div>
+  </div>
+  <script src="js/checkout.js"></script>
+</body>
+</html>
